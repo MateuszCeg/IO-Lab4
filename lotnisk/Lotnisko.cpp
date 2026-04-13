@@ -11,36 +11,85 @@
 
 
 #include "Lotnisko.h"
+#include "Samolot.h"
+#include "Silnik.h"
+
+#include <iostream>
+#include <string>
+
+using namespace std;
 
 Lotnisko::Lotnisko(string nazwa, string adres) {
-
+    this->Nazwa = nazwa;
+    this->Adres = adres;
 }
-
 string Lotnisko::GetNazwa() {
-
+    return Nazwa;
 }
 
 string Lotnisko::GetAdres() {
-
+    return Adres;
 }
 
 vector<Samolot*> Lotnisko::GetSamoloty() {
-
+    return Samoloty;
 }
 
 void Lotnisko::SetNazwa(string nazwa) {
-
+    this->Nazwa = nazwa;
 }
 
 void Lotnisko::SetAdres(string adres) {
-
+    this->Adres = adres;
 }
 
 void Lotnisko::AppendSamolot(Samolot* samolot) {
-
+    if (samolot != nullptr) {
+        Samoloty.push_back(samolot);
+        cout << "Samolot " << samolot->GetNazwa() << " wyladowal na lotnisku " << Nazwa << ".\n";
+    }
 }
 
 void Lotnisko::DetachSamolot() {
+    if (!Samoloty.empty()) {
+        Samolot* odprawiany = Samoloty.back();
+        odprawiany->Wystartuj();
+        cout << "Samolot " << odprawiany->GetNazwa() << " opuszcza lotnisko " << Nazwa << ".\n";
+        Samoloty.pop_back();
+    } else {
+        cout << "Lotnisko " << Nazwa << " jest puste. Brak samolotow do odprawienia.\n";
+    }
+}
 
+///////////////////////////////////////////////////////////////////////////////
+
+int main() {
+    Silnik s1("Odrzutowy", 2500);
+    Silnik s2("Spalinowy", 1000);
+
+    Samolot boeing("Boeing", 79, &s1);
+    Samolot cessna("Cessna", 21, &s2);
+
+
+    Lotnisko lotnisko("Chopin Airport", "Warszawa, ul. Zwirki i Wigury 1");
+
+    cout << "Zarzadzanie lotniskiem: " << lotnisko.GetNazwa() << " (" << lotnisko.GetAdres() << ")\n";
+
+    cout<<"\n";
+    lotnisko.AppendSamolot(&boeing);
+    boeing.GetSilnik()->SprawdzTemperature();
+    cout<<"\n";
+    lotnisko.AppendSamolot(&cessna);
+    cessna.GetSilnik()->SprawdzTemperature();
+    cout<<"\n";
+    lotnisko.DetachSamolot();
+    lotnisko.DetachSamolot();
+    cout<<"\n";
+    lotnisko.DetachSamolot();
+
+    int x;
+    cin>>x;
+
+    return 0;
 }
 

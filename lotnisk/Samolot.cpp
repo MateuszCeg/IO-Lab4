@@ -11,36 +11,43 @@
 
 
 #include "Samolot.h"
+#include "Silnik.h"
+
+#include <iostream>
+
+using namespace std;
 
 Samolot::Samolot(string nazwa, int pojemnosc, Silnik* silnik) {
-
+    this->Nazwa = nazwa;
+    this->Pojemnosc = pojemnosc;
+    this->silnik = silnik;
 }
 
 string Samolot::GetNazwa() {
-
+    return Nazwa;
 }
 
 int Samolot::GetPojemnosc() {
-
+    return Pojemnosc;
 }
 
 Silnik* Samolot::GetSilnik() {
-
+    return this->silnik;
 }
 
 void Samolot::SetNazwa(string nazwa) {
-
+    this->Nazwa = nazwa;
 }
 
 void Samolot::SetPojemnosc(int pojemnosc) {
-
+    this->Pojemnosc = pojemnosc;
 }
 
 void Samolot::SetSilnik(Silnik* silnik) {
-
+    this->silnik = silnik;
 }
 
 void Samolot::Wystartuj() {
-
+    cout << "Samolot: " << Nazwa << " (pojemnosc: " << Pojemnosc << " os.) przygotowuje sie do startu.\n";
 }
 

@@ -13,6 +13,11 @@
 #if !defined(_LOTNISKO_H)
 #define _LOTNISKO_H
 
+#include "Samolot.h"
+#include <string>
+#include <vector>
+
+using namespace std;
 
 class Lotnisko {
 public:

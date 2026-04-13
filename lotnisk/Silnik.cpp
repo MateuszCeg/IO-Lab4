@@ -11,28 +11,32 @@
 
 
 #include "Silnik.h"
+#include <iostream>
+
+using namespace std;
 
 Silnik::Silnik(string rodzaj, int moc) {
-
+    this->Rodzaj = rodzaj;
+    this->Moc = moc;
 }
 
 string Silnik::GetRodzaj() {
-
+    return Rodzaj;
 }
 
 int Silnik::GetMoc() {
-
+    return Moc;
 }
 
 void Silnik::SetRodzaj(string rodzaj) {
-
+    this->Rodzaj = rodzaj;
 }
 
 void Silnik::SetMoc(int moc) {
-
+    this->Moc = moc;
 }
 
 void Silnik::SprawdzTemperature() {
-
+    cout << "Silnik (" << Rodzaj << ", " << Moc << "KM): Temperatura w normie, gotowy do pracy.\n";
 }
 

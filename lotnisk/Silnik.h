@@ -13,6 +13,9 @@
 #if !defined(_SILNIK_H)
 #define _SILNIK_H
 
+#include <string>
+
+using namespace std;
 
 class Silnik {
 public:

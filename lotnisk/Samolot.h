@@ -13,6 +13,10 @@
 #if !defined(_SAMOLOT_H)
 #define _SAMOLOT_H
 
+#include "Silnik.h"
+#include <string>
+
+using namespace std;
 
 class Samolot {
 public:
@@ -27,7 +31,7 @@ public:
 private:
 	string Nazwa;
 	int Pojemnosc;
-	Silnik* Silnik;
+    Silnik* silnik;
 };
 
 #endif  //_SAMOLOT_H
