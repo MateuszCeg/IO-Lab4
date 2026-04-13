@@ -56,8 +56,6 @@ void Lotnisko::DetachSamolot() {
         odprawiany->Wystartuj();
         cout << "Samolot " << odprawiany->GetNazwa() << " opuszcza lotnisko " << Nazwa << ".\n";
         Samoloty.pop_back();
-    } else {
-        cout << "Lotnisko " << Nazwa << " jest puste. Brak samolotow do odprawienia.\n";
     }
 }
 
@@ -86,9 +84,6 @@ int main() {
     lotnisko.DetachSamolot();
     cout<<"\n";
     lotnisko.DetachSamolot();
-
-    int x;
-    cin>>x;
 
     return 0;
 }

@@ -23,6 +23,10 @@ Samolot::Samolot(string nazwa, int pojemnosc, Silnik* silnik) {
     this->silnik = silnik;
 }
 
+Samolot::~Samolot() {
+    destroy this->silnik;
+}
+
 string Samolot::GetNazwa() {
     return Nazwa;
 }

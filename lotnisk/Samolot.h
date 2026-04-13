@@ -21,6 +21,7 @@ using namespace std;
 class Samolot {
 public:
 	Samolot(string nazwa, int pojemnosc, Silnik* silnik);
+	~Samolot();
 	string GetNazwa();
 	int GetPojemnosc();
 	Silnik* GetSilnik();

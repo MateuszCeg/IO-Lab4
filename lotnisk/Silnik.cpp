@@ -37,6 +37,6 @@ void Silnik::SetMoc(int moc) {
 }
 
 void Silnik::SprawdzTemperature() {
-    cout << "Silnik (" << Rodzaj << ", " << Moc << "KM): Temperatura w normie, gotowy do pracy.\n";
+    cout << "Silnik (" << Rodzaj << ", " << Moc << "KM): Temperatura 40C.\n";
 }
 
